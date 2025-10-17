@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DJ Faroukzy</title>
+<style>
+  :root{
+    --bg-dark:#0a0a0a;
+    --bg-light:#f7f7f7;
+    --text-dark:#fff;
+    --text-light:#111;
+    --pink:#ff4fd8;
+    --purple:#7b5cff;
+    --grad: linear-gradient(90deg,var(--pink),var(--purple));
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Poppins',Arial,sans-serif;background:var(--bg-dark);color:var(--text-dark);transition:background .35s,color .35s}
+  body.light{background:var(--bg-light);color:var(--text-light)}
+
+  /* header */
+  header{padding:20px 16px;text-align:center;border-bottom:3px solid transparent;border-image:var(--grad) 1;box-shadow:0 6px 30px rgba(123,92,255,.04)}
+  .brand{display:inline-flex;align-items:center;gap:12px}
+  .brand h1{font-size:1.8rem;margin:0;background:var(--grad);-webkit-background-clip:text;color:transparent;text-shadow:0 0 18px rgba(255,79,216,.08)}
+  .slogan{display:block;font-weight:700;color:var(--pink);opacity:.95;margin-top:4px;letter-spacing:2px}
+
+  nav{margin-top:10px}
+  nav a{color:var(--pink);text-decoration:none;margin:0 10px;font-weight:600}
+  nav a:hover{filter:drop-shadow(0 0 10px rgba(123,92,255,.6))}
+
+  /* neon container */
+  .neon-box{max-width:980px;margin:20px auto;padding:20px;border-radius:16px;border:3px solid transparent;border-image:linear-gradient(135deg,var(--pink),var(--purple)) 1;box-shadow:0 0 30px rgba(255,79,216,.06)}
+  .neon-box h2{margin-top:0;background:var(--grad);-webkit-background-clip:text;color:transparent}
+
+  /* toggle */
+  .toggle-btn{position:fixed;right:18px;top:14px;padding:8px 12px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--pink);cursor:pointer;z-index:60;border-image:var(--grad) 1;box-shadow:0 0 18px rgba(255,79,216,.06)}
+  .toggle-btn:hover{transform:scale(1.03)}
+
+  /* logo soundwave */
+  .logo-wrap{display:flex;align-items:center;gap:12px;justify-content:center}
+  .soundwave{display:flex;align-items:flex-end;gap:4px;height:26px}
+  .bar{width:3px;background:var(--pink);border-radius:4px;box-shadow:0 0 10px var(--pink);animation:bounce 1s infinite ease-in-out}
+  .bar:nth-child(1){animation-delay:0}
+  .bar:nth-child(2){animation-delay:.08s}
+  .bar:nth-child(3){animation-delay:.16s}
+  .bar:nth-child(4){animation-delay:.24s}
+  .bar:nth-child(5){animation-delay:.32s}
+  @keyframes bounce{0%,100%{height:6px}50%{height:26px}}
+
+  /* testimonials */
+  .test-section{max-width:900px;margin:24px auto;padding:18px;border-radius:14px;border:3px solid transparent;border-image:linear-gradient(135deg,var(--pink),var(--purple)) 1;box-shadow:0 0 24px rgba(123,92,255,.05);position:relative;overflow:hidden}
+  .slides{display:flex;transition:transform .6s ease-in-out}
+  .slide{min-width:100%;padding:18px;box-sizing:border-box}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+  .quote{font-size:1.05rem;line-height:1.5}
+  .author{margin-top:10px;font-weight:800;color:var(--pink)}
+
+  .controls{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+  .arrow{pointer-events:auto;background:rgba(255,255,255,0.02);border-radius:999px;padding:10px;border:2px solid transparent;border-image:linear-gradient(90deg,var(--pink),var(--purple)) 1;cursor:pointer;box-shadow:0 0 12px rgba(255,79,216,.06)}
+  .arrow i{color:var(--pink);font-size:16px}
+  .arrow:hover{transform:scale(1.05)}
+
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12);cursor:pointer}
+  .dot.active{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+
+  /* contact */
+  .contact-list{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+  .contact-link{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;text-decoration:none;color:var(--pink);font-weight:700;border:2px solid transparent;border-image:linear-gradient(90deg,var(--pink),var(--purple)) 1;box-shadow:0 0 12px rgba(255,79,216,.06)}
+  .contact-link:hover{transform:scale(1.03);filter:drop-shadow(0 0 14px rgba(123,92,255,.6))}
+
+  /* instagram icon */
+  .ig-wrap{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03));border:2px solid transparent;border-image:linear-gradient(90deg,var(--pink),var(--purple)) 1}
+  .ig-icon{width:22px;height:22px;vertical-align:middle}
+  .pulse{animation:pulseGlow 2s infinite ease-in-out}
+  @keyframes pulseGlow{0%{filter:drop-shadow(0 0 6px rgba(255,79,216,.35))}50%{filter:drop-shadow(0 0 18px rgba(123,92,255,.55))}100%{filter:drop-shadow(0 0 6px rgba(255,79,216,.35))}}
+
+  footer{text-align:center;padding:28px 12px;margin-top:28px;border-top:3px solid transparent;border-image:var(--grad) 1;box-shadow:0 0 22px rgba(123,92,255,.04)}
+
+  /* responsive */
+  @media (max-width:800px){
+    .neon-box{margin:12px;padding:14px}
+    header h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+  <!-- theme toggle -->
+  <button class="toggle-btn" onclick="toggleTheme()" aria-label="Toggle theme">🌙 / ☀️</button>
+
+  <header>
+    <div class="brand">
+      <div class="logo-wrap">
+        <h1>DJ Faroukzy</h1>
+      </div>
+      <div style="text-align:left">
+        <div style="font-size:12px;color:rgba(255,255,255,0.8)">NFNV</div>
+        <div class="slogan" style="font-size:12px;color:rgba(255,79,216,0.9)">Vibes • Energy • Sound</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- home -->
+  <section id="home" class="neon-box" aria-labelledby="home-h">
+    <h2 id="home-h">Welcome to DJ Faroukzy's World</h2>
+    <p>Feel the beat. Live the rhythm. Specializing in <strong>Amapiano</strong> and <strong>Fuji</strong> vibes that light up every party!</p>
+    <div class="logo-wrap" style="margin-top:14px">
+      <div class="soundwave" aria-hidden="true">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about" class="neon-box" aria-labelledby="about-h">
+    <h2 id="about-h">About DJ Faroukzy</h2>
+    <p>DJ Faroukzy is a Nigerian DJ known for his Amapiano and Fuji-infused Afrobeat sets. With years of experience performing at top venues and private events, he brings unmatched energy and smooth transitions that keep the crowd engaged from start to finish.</p>
+  </section>
+
+  <!-- testimonials -->
+  <section id="testimonials" class="test-section" aria-labelledby="test-h">
+    <h2 id="test-h" style="text-align:center;margin-top:8px">Testimonials</h2>
+
+    <div class="slides" id="slides" aria-live="polite">
+      <div class="slide">
+        <div class="card">
+          <div class="quote">“DJ Faroukzy lit up our wedding! Everyone was on the dance floor — pure magic 🔥”</div>
+          <div class="author">— Tola &amp; Seyi</div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="card">
+          <div class="quote">“Professional, punctual, and his mixes are unreal. Easily one of the best DJs in Lagos.”</div>
+          <div class="author">— Event Plug NG</div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="card">
+          <div class="quote">“We booked him for our campus show — crowd went wild! The Amapiano session was insane.”</div>
+          <div class="author">— Unilag Vibes Crew</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button class="arrow left" id="prev" aria-label="Previous"><i>&#10094;</i></button>
+      <button class="arrow right" id="next" aria-label="Next"><i>&#10095;</i></button>
+    </div>
+
+    <div class="dots" id="dots" role="tablist" aria-label="testimonial dots" style="margin-top:12px">
+      <div class="dot active" data-index="0" role="tab" tabindex="0" aria-selected="true"></div>
+      <div class="dot" data-index="1" role="tab" tabindex="-1" aria-selected="false"></div>
+      <div class="dot" data-index="2" role="tab" tabindex="-1" aria-selected="false"></div>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" class="neon-box" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>Book DJ Faroukzy for your next event!</p>
+
+    <div class="contact-list">
+      <a class="contact-link" href="tel:+2349022207315" aria-label="Call +234 902 220 7315">📞 +234 902 220 7315</a>
+
+      <a class="contact-link" href="https://wa.me/2349022207315" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp chat">💬 WhatsApp</a>
+
+      <a class="contact-link" href="https://instagram.com/Dj_FaroukzyOfficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram @Dj_FaroukzyOfficial">
+        <span class="ig-wrap pulse" aria-hidden="true">
+          <svg class="ig-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#ff4fd8"/>
+                <stop offset="1" stop-color="#7b5cff"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="url(#g1)"/>
+            <circle cx="12" cy="12" r="3.3" fill="#0a0a0a"/>
+            <circle cx="12" cy="12" r="2.1" fill="url(#g1)"/>
+            <circle cx="17.2" cy="6.8" r="0.9" fill="url(#g1)"/>
+          </svg>
+        </span>
+        <span style="font-weight:800;color:var(--pink)">@Dj_FaroukzyOfficial</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p style="opacity:.8">&copy; 2025 DJ Faroukzy. All rights reserved.</p>
+  </footer>
+
+<script>
+  // Theme toggle
+  function toggleTheme(){ document.body.classList.toggle('light'); }
+
+  // Testimonials slider (pure JS): auto + manual, pause on hover
+  (function(){
+    const slidesEl = document.getElementById('slides');
+    const slides = Array.from(slidesEl.children);
+    const nextBtn = document.getElementById('next');
+    const prevBtn = document.getElementById('prev');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const wrap = document.getElementById('testimonials');
+    let current = 0;
+    const TOTAL = slides.length;
+    const AUTOPLAY_MS = 5000;
+    let timer = null;
+
+    function render(){
+      slidesEl.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d,i)=> { d.classList.toggle('active', i===current); d.setAttribute('aria-selected', i===current) });
+    }
+
+    function next(){ current = (current + 1) % TOTAL; render(); }
+    function prev(){ current = (current - 1 + TOTAL) % TOTAL; render(); }
+
+    nextBtn.addEventListener('click', ()=>{ next(); restart(); });
+    prevBtn.addEventListener('click', ()=>{ prev(); restart(); });
+
+    dots.forEach(d=>{
+      d.addEventListener('click', ()=>{ current = parseInt(d.dataset.index,10); render(); restart(); });
+    });
+
+    function start(){ stop(); timer = setInterval(next, AUTOPLAY_MS); }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    function restart(){ stop(); start(); }
+
+    slidesEl.addEventListener('mouseenter', stop);
+    slidesEl.addEventListener('mouseleave', start);
+
+    // init measurements & start
+    function init(){
+      slidesEl.style.width = `${TOTAL * 100}%`;
+      slides.forEach(s => s.style.width = `${100 / TOTAL}%`);
+      render();
+      start();
+    }
+
+    init();
+
+    // accessibility keyboard within area
+    slidesEl.tabIndex = 0;
+    slidesEl.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') { next(); restart(); }
+      if(e.key === 'ArrowLeft') { prev(); restart(); }
+    });
+  })();
+</script>
+</body>
+</html>
